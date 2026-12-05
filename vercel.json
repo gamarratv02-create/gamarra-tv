@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/rss.xml",
+      "destination": "/api/rss"
+    },
+    {
       "source": "/noticia/:slug",
       "destination": "/api/noticia?slug=:slug"
     }
