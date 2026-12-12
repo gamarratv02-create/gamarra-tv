@@ -33,7 +33,7 @@ function siteOrigin(req) {
 
 function isCrawler(req) {
   const ua = String(req.headers['user-agent'] || '').toLowerCase();
-  return /facebookexternalhit|facebot|twitterbot|linkedinbot|whatsapp|telegrambot|pinterest|slackbot|discordbot|googlebot|bingbot/i.test(ua);
+  return /facebookexternalhit|facebot|facebookcatalog|meta-externalagent|meta-externalfetcher|twitterbot|linkedinbot|whatsapp|telegrambot|pinterest|slackbot|discordbot|googlebot|bingbot|vkshare|embedly|quora link preview|skypeuripreview|outbrain|w3c_validator/i.test(ua);
 }
 
 function absoluteImage(url, origin) {
@@ -81,8 +81,9 @@ module.exports = async function handler(req, res) {
     const finalSlug = String(article.slug || slugify(article.titulo) || article.id);
     const shareUrl = `${origin}/noticia/${encodeURIComponent(finalSlug)}`;
     const appUrl = `${origin}/noticia/${encodeURIComponent(finalSlug)}`;
-    const title = String(article.titulo || 'Noticia');
-    const description = String(article.resumen || 'Noticias, televisión y actualidad de Gamarra TV.').replace(/\s+/g, ' ').trim().slice(0, 300);
+    const title = String(article.titulo || 'Noticia').replace(/\s+/g, ' ').trim();
+    const description = String(article.resumen || 'Noticias, televisión y actualidad de Gamarra TV.').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 300);
+    // La imagen principal debe ser una URL pública HTTPS para que WhatsApp y las redes puedan leerla.
     const image = absoluteImage(article.imagen_url, origin);
     const fullTitle = `${title} | ${SITE_NAME}`;
 
@@ -119,9 +120,8 @@ module.exports = async function handler(req, res) {
 <meta property="og:image" content="${esc(image)}">
 <meta property="og:image:secure_url" content="${esc(image)}">
 <meta property="og:image:alt" content="${esc(title)}">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="${esc(shareUrl)}">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(description)}">
 <meta name="twitter:image" content="${esc(image)}">
