@@ -54,16 +54,13 @@
 <script>
 (function(){
   const loader=document.getElementById('gtvPageLoader');
-  const app=document.getElementById('app');
-  if(!loader||!app||!window.MutationObserver)return;
-  const observer=new MutationObserver(()=>{
-    if(app.children.length && !app.querySelector('.loading')){
-      window.setTimeout(()=>{loader.classList.add('gtv-page-loader-hidden');window.setTimeout(()=>loader.remove(),220)},70);
-      observer.disconnect();
-    }
-  });
-  observer.observe(app,{childList:true,subtree:true});
-  window.setTimeout(()=>{if(document.body.contains(loader)){loader.classList.add('gtv-page-loader-hidden');window.setTimeout(()=>loader.remove(),220)}},4000);
+  if(!loader)return;
+  // La cortina institucional permanece visible exactamente 1 segundo.
+  window.setTimeout(()=>{
+    if(!document.body.contains(loader))return;
+    loader.classList.add('gtv-page-loader-hidden');
+    window.setTimeout(()=>loader.remove(),220);
+  },1000);
 })();
 </script>
 <div id="seasonalThemeBanner" class="seasonal-theme-banner" hidden aria-live="polite"></div>
