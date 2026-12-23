@@ -437,6 +437,33 @@ function bindSports(){
  if(box){const items=news.filter(n=>/deport|fútbol|futbol|deportivo|liga|torneo|campeon|deporte/i.test([n.categoria,n.titulo,n.resumen].join(' '))).slice(0,4);box.innerHTML=items.length?items.map(n=>`<a class="sports-news-card" href="/#/noticia/${encodeURIComponent(n.slug||'')}">${n.imagen_url?`<img src="${esc(n.imagen_url)}" alt="" loading="lazy">`:'<div class="sports-news-placeholder">GTV<br>SPORTS</div>'}<div><span>${esc(n.categoria||'DEPORTES')}</span><h3>${esc(n.titulo||'Noticia deportiva')}</h3><p>${esc(n.resumen||'Lee la información completa en Gamarra TV.')}</p><small>LEER NOTICIA →</small></div></a>`).join(''):'<div class="sports-news-empty"><b>Las noticias deportivas de Gamarra TV estarán aquí.</b><span>Consulta también nuestra sección de noticias y comparte con el equipo periodístico tus novedades deportivas.</span><a href="/#/noticias">IR A NOTICIAS →</a></div>'}
 }
 
+function getBogotaISO(){
+ const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Bogota',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+ const values=Object.fromEntries(parts.filter(x=>x.type!=='literal').map(x=>[x.type,x.value]));
+ return `${values.year}-${values.month}-${values.day}`;
+}
+function isTemporaryChoiceDate(){
+ const today=getBogotaISO();
+ return today==='2026-12-24'||(today>='2026-12-30'&&today<='2027-01-11');
+}
+function temporaryChoicePage(){
+ const logo=C.logo||'https://i.ibb.co/gGgdZ6x/Chat-GPT-Image-14-may-2026-18-57-48.png';
+ return `<main class="temporary-choice-page">
+  <div class="temporary-choice-glow temporary-choice-glow-one"></div><div class="temporary-choice-glow temporary-choice-glow-two"></div>
+  <section class="temporary-choice-content" aria-label="Selecciona tu medio preferido">
+   <a class="temporary-choice-brand" href="#/" aria-label="Gamarra TV inicio"><img src="${esc(logo)}" alt="Logo de Gamarra TV"></a>
+   <div class="temporary-choice-kicker">GTV MEDIOS · GAMARRA, CESAR</div>
+   <h1>GAMARRA TV</h1>
+   <p class="temporary-choice-subtitle">Selecciona tu medio preferido</p>
+   <div class="temporary-choice-cards">
+    <a class="temporary-choice-card choice-live" href="#/en-vivo"><span class="temporary-choice-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="7" y="13" width="34" height="26" rx="4"></rect><path d="m17 5 7 7 7-7M24 39v5m-9 0h18"></path></svg></span><strong>Señal en Vivo</strong><small>EN DIRECTO</small><span class="choice-arrow" aria-hidden="true">↗</span></a>
+    <a class="temporary-choice-card choice-radio" href="/gamarra-tv-radio"><span class="temporary-choice-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 18a6 6 0 0 0 0 12 6 6 0 0 0 0-12Z"></path><path d="M14 14a14 14 0 0 0 0 20m20-20a14 14 0 0 1 0 20M8 8a22 22 0 0 0 0 32m32-32a22 22 0 0 1 0 32"></path></svg></span><strong>Radio Online</strong><small>ESCUCHAR</small><span class="choice-arrow" aria-hidden="true">↗</span></a>
+   </div>
+   <div class="temporary-choice-footer"><span></span>GAMARRA TV · MÁS CERCA DE LA GENTE<span></span></div>
+  </section>
+ </main>`;
+}
+
 async function render(){
  const path=location.pathname.replace(/\/$/,'')||'/';
  if(location.hash==='#/decide'){history.replaceState(null,'','/gamarra-decide-2027');}
@@ -451,6 +478,10 @@ async function render(){
  document.body.classList.toggle('decide-mode',isDecide);
  document.body.classList.toggle('evangeliza-mode',routeBrand==='evangeliza');
  document.body.classList.toggle('sports-mode',routeBrand==='sports');
+ const isHomeRoute=(path==='/'||path==='')&&(hash==='#/'||hash==='#');
+ const showTemporaryChoice=isHomeRoute&&isTemporaryChoiceDate();
+ document.body.classList.toggle('temporary-choice-mode',showTemporaryChoice);
+ if(showTemporaryChoice){setMeta();app.innerHTML=temporaryChoicePage();return}
  try{
   const pathMatch=location.pathname.match(/^\/noticia\/([^/]+)\/?$/);if(pathMatch)return article(decodeURIComponent(pathMatch[1]));
   if(hash.startsWith('#/noticia/'))return article(decodeURIComponent(hash.slice(10)));
