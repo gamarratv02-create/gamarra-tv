@@ -448,9 +448,26 @@ function isTemporaryChoiceDate(){
 }
 function temporaryChoicePage(){
  const logo=C.logo||'https://i.ibb.co/gGgdZ6x/Chat-GPT-Image-14-may-2026-18-57-48.png';
+ const today=getBogotaISO();
+ const isChristmas=today==='2026-12-24';
+ const greeting=isChristmas?'Gamarra TV te desea':'Gamarra TV te desea';
+ const holiday=isChristmas?'¡Feliz Navidad!':'¡Feliz Año Nuevo!';
+ const eyebrow=isChristmas?'UN MENSAJE ESPECIAL DE NAVIDAD':'UN MENSAJE ESPECIAL DE FIN DE AÑO';
  return `<main class="temporary-choice-page">
   <div class="temporary-choice-glow temporary-choice-glow-one"></div><div class="temporary-choice-glow temporary-choice-glow-two"></div>
-  <section class="temporary-choice-content" aria-label="Selecciona tu medio preferido">
+  <section class="holiday-curtain" id="holidayCurtain" aria-label="Saludo especial de Gamarra TV">
+   <div class="holiday-sparkles" aria-hidden="true">✦　✧　✦　✧　✦</div>
+   <div class="holiday-curtain-inner">
+    <div class="holiday-eyebrow">${eyebrow}</div>
+    <img class="holiday-logo" src="${esc(logo)}" alt="Logo de Gamarra TV">
+    <p class="holiday-greeting">${greeting}</p>
+    <h1 class="holiday-title">${holiday}</h1>
+    <p class="holiday-message">Gracias por acompañarnos y hacer parte de nuestra comunidad.</p>
+    <button class="holiday-enter" id="holidayEnter" type="button">ENTRAR A GAMARRA TV <span aria-hidden="true">→</span></button>
+   </div>
+   <div class="holiday-bottom-line">GAMARRA TV · MÁS CERCA DE LA GENTE</div>
+  </section>
+  <section class="temporary-choice-content" id="temporaryChoiceContent" aria-label="Selecciona tu medio preferido" hidden>
    <a class="temporary-choice-brand" href="#/" aria-label="Gamarra TV inicio"><img src="${esc(logo)}" alt="Logo de Gamarra TV"></a>
    <div class="temporary-choice-kicker">GTV MEDIOS · GAMARRA, CESAR</div>
    <h1>GAMARRA TV</h1>
@@ -481,7 +498,7 @@ async function render(){
  const isHomeRoute=(path==='/'||path==='')&&(hash==='#/'||hash==='#');
  const showTemporaryChoice=isHomeRoute&&isTemporaryChoiceDate();
  document.body.classList.toggle('temporary-choice-mode',showTemporaryChoice);
- if(showTemporaryChoice){setMeta();app.innerHTML=temporaryChoicePage();return}
+ if(showTemporaryChoice){setMeta();app.innerHTML=temporaryChoicePage();const enter=document.getElementById('holidayEnter');const curtain=document.getElementById('holidayCurtain');const choices=document.getElementById('temporaryChoiceContent');const today=getBogotaISO();if(today!=='2026-12-24'&&today!=='2026-12-31'){curtain.hidden=true;choices.hidden=false}else if(enter){enter.addEventListener('click',()=>{curtain.classList.add('holiday-curtain-leave');window.setTimeout(()=>{curtain.hidden=true;choices.hidden=false;choices.classList.add('choice-content-enter')},650)})}return}
  try{
   const pathMatch=location.pathname.match(/^\/noticia\/([^/]+)\/?$/);if(pathMatch)return article(decodeURIComponent(pathMatch[1]));
   if(hash.startsWith('#/noticia/'))return article(decodeURIComponent(hash.slice(10)));

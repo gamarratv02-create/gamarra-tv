@@ -18,3 +18,7 @@ No se requiere una nueva tabla ni ejecutar SQL para estos cambios.
 ## Duración individual de los banners
 
 También se incluye `ACTUALIZAR_DURACION_BANNERS.sql` e `INSTRUCCIONES_DURACION_BANNERS.md`. Ejecuta el SQL en Supabase antes de publicar para habilitar el tiempo individual de cada banner desde el panel administrativo.
+
+
+## Cortina de carga global
+Se agregó una pantalla de carga inicial para la página habitual con el logo oficial de Gamarra TV y un indicador animado en amarillo, blanco y verde. Se oculta automáticamente cuando el contenido principal termina de renderizarse (con un límite de seguridad de 12 segundos).

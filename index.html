@@ -44,6 +44,28 @@
 
 </head>
 <body>
+<div id="gtvPageLoader" class="gtv-page-loader" role="status" aria-label="Cargando Gamarra TV">
+  <div class="gtv-loader-brand">
+    <img src="https://i.ibb.co/gGgdZ6x/Chat-GPT-Image-14-may-2026-18-57-48.png" alt="Gamarra TV">
+  </div>
+  <div class="gtv-loader-spinner" aria-hidden="true"><span></span><span></span><span></span></div>
+  <p>CARGANDO GAMARRA TV</p>
+</div>
+<script>
+(function(){
+  const loader=document.getElementById('gtvPageLoader');
+  const app=document.getElementById('app');
+  if(!loader||!app||!window.MutationObserver)return;
+  const observer=new MutationObserver(()=>{
+    if(app.children.length && !app.querySelector('.loading')){
+      window.setTimeout(()=>{loader.classList.add('gtv-page-loader-hidden');window.setTimeout(()=>loader.remove(),550)},180);
+      observer.disconnect();
+    }
+  });
+  observer.observe(app,{childList:true,subtree:true});
+  window.setTimeout(()=>{if(document.body.contains(loader)){loader.classList.add('gtv-page-loader-hidden');window.setTimeout(()=>loader.remove(),550)}},12000);
+})();
+</script>
 <div id="seasonalThemeBanner" class="seasonal-theme-banner" hidden aria-live="polite"></div>
 <script>
 (function(){

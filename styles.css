@@ -440,3 +440,41 @@ body.temporary-choice-mode #app{width:100%;min-height:100vh;margin:0;padding:0}
 .temporary-choice-footer{display:flex;align-items:center;justify-content:center;gap:17px;margin:54px auto 0;color:#91a9c9;font-size:9px;font-weight:900;letter-spacing:2px}.temporary-choice-footer span{height:1px;width:55px;background:#ffffff25}
 @media(max-width:600px){.temporary-choice-page{padding:34px 18px}.temporary-choice-brand{width:118px;height:118px;margin-bottom:12px}.temporary-choice-subtitle{margin-bottom:32px;font-size:14px}.temporary-choice-cards{gap:12px}.temporary-choice-card{min-height:190px;padding:22px 10px;border-radius:20px;gap:12px}.temporary-choice-icon{width:66px;height:66px;border-radius:15px}.temporary-choice-icon svg{width:35px;height:35px}.temporary-choice-card strong{font-size:17px}.temporary-choice-card small{font-size:8px;letter-spacing:.8px}.temporary-choice-footer{margin-top:38px;font-size:7px;letter-spacing:1px;gap:9px}.temporary-choice-footer span{width:20px}}
 @media(prefers-reduced-motion:reduce){.temporary-choice-card,.choice-arrow{transition:none}}
+
+/* Cortina de saludo especial: Navidad (24 dic) y Año Nuevo (31 dic), hora Colombia */
+.holiday-curtain{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;padding:34px 22px;text-align:center;color:#fff;background:radial-gradient(ellipse at 50% 42%,#1d4777 0,#0b2850 48%,#041329 100%)}
+.holiday-curtain:before,.holiday-curtain:after{content:"";position:absolute;inset:0;pointer-events:none}
+.holiday-curtain:before{background:repeating-linear-gradient(90deg,#ffffff08 0 2px,transparent 2px 90px),linear-gradient(135deg,#0c2d58dd,#07172fe8);opacity:.65}
+.holiday-curtain:after{inset:14px;border:1px solid #d6b76a55;box-shadow:inset 0 0 70px #d6b76a12}
+.holiday-curtain-inner{position:relative;z-index:1;width:min(760px,100%);display:flex;flex-direction:column;align-items:center;animation:holiday-arrive .9s ease both}
+.holiday-sparkles{position:absolute;top:9%;left:0;width:100%;color:#f6d98b;font-size:clamp(18px,4vw,34px);letter-spacing:12px;opacity:.8;text-shadow:0 0 18px #f5d78a}
+.holiday-eyebrow{font-size:clamp(9px,1.5vw,12px);font-weight:900;letter-spacing:3px;color:#f4d68b;margin-bottom:20px}
+.holiday-logo{width:clamp(115px,18vw,180px);height:clamp(115px,18vw,180px);object-fit:contain;filter:drop-shadow(0 12px 26px #0008);margin-bottom:18px}
+.holiday-greeting{font-size:clamp(18px,3vw,27px);font-weight:600;color:#e5edf8;margin:0 0 8px}
+.holiday-title{font-size:clamp(42px,8vw,82px);line-height:1.02;letter-spacing:-2px;font-weight:950;color:#fff;margin:0;text-shadow:0 5px 25px #0008}
+.holiday-message{max-width:540px;margin:20px 0 28px;color:#c2d2e7;font-size:clamp(12px,2vw,15px);line-height:1.7}
+.holiday-enter{display:inline-flex;align-items:center;gap:18px;padding:15px 24px;border:1px solid #f3d58c;border-radius:999px;background:linear-gradient(135deg,#f5d98e,#c99d4e);color:#142747;font-size:10px;font-weight:950;letter-spacing:1.1px;cursor:pointer;box-shadow:0 12px 35px #0005;transition:transform .2s,filter .2s}
+.holiday-enter:hover{transform:translateY(-3px);filter:brightness(1.08)}
+.holiday-bottom-line{position:absolute;z-index:1;bottom:35px;color:#a9bdd8;font-size:9px;font-weight:900;letter-spacing:2.5px}
+.holiday-curtain-leave{animation:holiday-curtain-out .65s ease forwards}
+.choice-content-enter{animation:holiday-arrive .65s ease both}
+.temporary-choice-content[hidden],.holiday-curtain[hidden]{display:none!important}
+@keyframes holiday-arrive{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes holiday-curtain-out{to{opacity:0;transform:scale(1.025);visibility:hidden}}
+@media(max-width:600px){.holiday-curtain{padding:24px 18px}.holiday-curtain:after{inset:8px}.holiday-eyebrow{letter-spacing:1.8px}.holiday-title{letter-spacing:-1.5px}.holiday-message{margin:16px 0 23px}.holiday-bottom-line{bottom:23px;font-size:7px;letter-spacing:1.5px}.holiday-sparkles{top:8%;letter-spacing:4px}}
+@media(prefers-reduced-motion:reduce){.holiday-curtain-inner,.holiday-curtain-leave,.choice-content-enter{animation:none}.holiday-enter{transition:none}}
+
+
+/* Cortina de carga global Gamarra TV: identidad amarillo, blanco y verde */
+.gtv-page-loader{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#f7f8f7;color:#176b43;opacity:1;visibility:visible;transition:opacity .5s ease,visibility .5s ease}
+.gtv-loader-brand{width:clamp(94px,13vw,142px);height:clamp(94px,13vw,142px);display:grid;place-items:center}
+.gtv-loader-brand img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 5px 12px #173b2520)}
+.gtv-loader-spinner{position:relative;width:54px;height:54px;border-radius:50%;animation:gtv-loader-spin 1.15s linear infinite}
+.gtv-loader-spinner span{position:absolute;inset:0;border:4px solid transparent;border-radius:50%}
+.gtv-loader-spinner span:nth-child(1){border-top-color:#198754;border-right-color:#198754}
+.gtv-loader-spinner span:nth-child(2){inset:6px;border-bottom-color:#f2c230;border-left-color:#f2c230;transform:rotate(35deg)}
+.gtv-loader-spinner span:nth-child(3){inset:12px;border-top-color:#dfe6e1;border-right-color:#dfe6e1;transform:rotate(70deg)}
+.gtv-page-loader p{margin:0;font-size:9px;font-weight:900;letter-spacing:2.2px;color:#39805a}
+.gtv-page-loader-hidden{opacity:0;visibility:hidden;pointer-events:none}
+@keyframes gtv-loader-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.gtv-loader-spinner{animation-duration:3s}.gtv-page-loader{transition:none}}
