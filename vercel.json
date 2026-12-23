@@ -7,38 +7,6 @@
     {
       "source": "/noticia/:slug",
       "destination": "/api/noticia?slug=:slug"
-    },
-    {
-      "source": "/gamarra-decide-2027",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/gamarra-decide-2027/",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/gamarra-tv-evangeliza",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/gamarra-tv-evangeliza/",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/gamarra-tv-sports",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/gamarra-tv-sports/",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/gamarra-tv-radio",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/gamarra-tv-radio/",
-      "destination": "/index.html"
     }
   ]
 }
