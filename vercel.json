@@ -39,6 +39,14 @@
     {
       "source": "/gamarra-tv-radio/",
       "destination": "/index.html"
+    },
+    {
+      "source": "/carnaval-gamarra-2027",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/carnaval-gamarra-2027/",
+      "destination": "/index.html"
     }
   ]
 }

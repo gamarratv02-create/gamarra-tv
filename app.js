@@ -286,6 +286,11 @@ function radioPage(){
  return `<section class="radio-page"><div class="radio-shell">
    <div class="radio-top"><span class="radio-live-dot"></span> GAMARRA TV RADIO <span class="radio-live-label">EN VIVO</span><a href="#/" class="radio-back-tv">VER GAMARRA TV</a></div>
    <div class="radio-marquee"><span>● GAMARRA · CESAR · COLOMBIA　　● INFORMACIÓN Y MÚSICA　　● GAMARRA TV RADIO · LA RADIO QUE NOS UNE　　● AL AIRE 24 HORAS</span></div>
+   <section class="radio-video-section">
+     <div class="radio-section-heading"><div><small>SEÑAL AUDIOVISUAL</small><h2>Gamarra TV · En vivo</h2></div><span class="radio-news-live">● TRANSMISIÓN EN DIRECTO</span></div>
+     <div class="radio-video-frame"><iframe src="https://new.opencaster.com/player/embed?user=ENTREFAMOSOSTV" title="Señal de video en vivo - Gamarra TV Radio" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+     <p class="radio-video-note">Disfruta nuestra señal de televisión en vivo desde esta sección.</p>
+   </section>
    <div class="radio-brand"><div class="radio-brand-logo"><img src="https://cdn.phototourl.com/member/2026-12-01-d2277981-d382-4f21-b262-3e76d03263ed.png" alt="Gamarra TV Radio"></div><div><span class="radio-eyebrow">GAMARRA · CESAR · COLOMBIA</span><h1>GAMARRA TV RADIO</h1><p>La voz de nuestra gente · Información, música y compañía.</p></div><div class="radio-audience"><strong>24/7</strong><small>EN EL AIRE</small></div></div>
    <div class="radio-player-card"><div class="radio-player-visual"><div class="radio-onair"><i></i> TRANSMITIENDO EN VIVO</div><div class="radio-disc"><img src="https://cdn.phototourl.com/member/2026-12-01-d2277981-d382-4f21-b262-3e76d03263ed.png" alt="Logo Gamarra TV Radio"></div><button class="radio-play" id="radioToggle" type="button" aria-label="Escuchar Gamarra TV Radio"><span id="radioPlayIcon">▶</span></button><h2 id="radioStatus">ESCUCHAR GAMARRA TV RADIO</h2><p>Gamarra TV Radio · La radio que nos une</p><div id="radioError" class="radio-error" role="status"></div></div><div class="radio-controls"><span id="radioState">Pausado</span><label>Volumen <input id="radioVolume" type="range" min="0" max="1" step="0.05" value="0.85"></label></div><audio id="gtvRadioAudio" preload="none" playsinline><source src="https://stream.zeno.fm/atdwcuiyodwtv" type="audio/mpeg"></audio></div>
    <div class="radio-now-next"><div><small>AHORA EN PROGRAMACIÓN</small><strong>${esc(current?.programa||'Gamarra TV Radio')}</strong><span>${current?esc(time(current.hora_inicio||current.hora)+' — '+time(current.hora_fin)): 'Señal musical e informativa'}</span></div><div><small>A CONTINUACIÓN</small><strong>${esc(next?.programa||'Continúa la programación')}</strong><span>${next?esc(time(next.hora_inicio||next.hora)): 'Mantente conectado'}</span></div></div>
@@ -293,6 +298,31 @@ function radioPage(){
    <section class="radio-content-section radio-news-section"><div class="radio-section-heading"><div><small>INFORMACIÓN EN DESARROLLO</small><h2>Noticias de última hora</h2></div><span class="radio-news-live">● ACTUALIDAD</span></div><div class="radio-news-grid">${news}</div><a class="radio-all-schedule" href="#/noticias">Ver todas las noticias →</a></section>
    <div class="radio-footer"><p>GAMARRA TV RADIO · LA RADIO QUE NOS UNE</p><div class="radio-social"><a href="https://www.facebook.com/GamarraTelvision" target="_blank" rel="noopener" aria-label="Facebook">f</a><a href="https://www.instagram.com/gamarratvoficial/" target="_blank" rel="noopener" aria-label="Instagram">◎</a><a href="https://www.youtube.com/@gamarratvoficial" target="_blank" rel="noopener" aria-label="YouTube">▶</a><a href="https://www.tiktok.com/@gamarratvoficial" target="_blank" rel="noopener" aria-label="TikTok">♪</a></div><small>© ${new Date().getFullYear()} Gamarra TV Radio · Todos los derechos reservados.</small></div>
  </div></section>`;
+}
+
+
+function carnival2027Page(){
+ const logo='/carnaval-de-gamarra-2027.webp';
+ const topics=[
+  ['Tradición y cultura','La música, las danzas, los disfraces y las expresiones culturales que hacen único nuestro Carnaval.','🎭'],
+  ['Programación','Consulta aquí las actividades, desfiles, encuentros y eventos oficiales a medida que sean anunciados.','📅'],
+  ['Reinas y protagonistas','Conoce a quienes representan la alegría, el talento y el espíritu carnavalero de Gamarra.','👑'],
+  ['Noticias y cobertura','Entérate de las novedades y sigue los principales momentos a través de Gamarra TV.','📺']
+ ];
+ return `<main class="carnival-page">
+  <section class="carnival-hero"><div class="carnival-hero-pattern"></div><div class="carnival-hero-inner">
+   <span class="carnival-kicker">GAMARRA · CESAR · COLOMBIA</span>
+   <img class="carnival-main-logo" src="${logo}" alt="Carnaval de Gamarra 2027">
+   <h1>¡La alegría de nuestra gente se toma las calles!</h1>
+   <p>Tradición, cultura, música y folclor. Vive con Gamarra TV cada noticia y cada momento del Carnaval de Gamarra 2027.</p>
+   <div class="carnival-hero-actions"><a href="#carnival-agenda" class="carnival-button carnival-button-light">Explorar el Carnaval ↓</a><a href="#/radio" class="carnival-button carnival-button-outline">Ver señal en vivo</a></div>
+  </div><div class="carnival-confetti" aria-hidden="true">✦　✺　✹　✧　✷　✦</div></section>
+  <section class="carnival-intro"><div class="container carnival-intro-grid"><div><span class="carnival-eyebrow">NUESTRA FIESTA · NUESTRA IDENTIDAD</span><h2>Gamarra celebra su cultura y sus tradiciones</h2></div><p>El Carnaval es un encuentro con nuestras raíces, una celebración de la creatividad de nuestros artistas y hacedores, y una oportunidad para compartir la alegría que identifica a nuestra comunidad. Gamarra TV será la ventana para vivir y contar esta fiesta.</p></div></section>
+  <section class="carnival-highlights"><div class="container"><div class="carnival-section-heading"><span>DESCUBRE TODO LO QUE NOS UNE</span><h2>Un Carnaval para vivirlo juntos</h2><p>Conoce los espacios que iremos actualizando con información del Carnaval de Gamarra 2027.</p></div><div class="carnival-topic-grid">${topics.map(t=>`<article class="carnival-topic-card"><span>${t[2]}</span><h3>${t[0]}</h3><p>${t[1]}</p></article>`).join('')}</div></div></section>
+  <section class="carnival-agenda" id="carnival-agenda"><div class="container carnival-agenda-grid"><div><span class="carnival-eyebrow">AGENDA CARNAVALERA</span><h2>Programación 2027</h2><p>Muy pronto publicaremos las fechas, horarios, recorridos y escenarios de las actividades del Carnaval de Gamarra 2027.</p><div class="carnival-agenda-status"><span>📣</span><div><strong>Programación en actualización</strong><small>La agenda se publicará cuando sea confirmada por la organización.</small></div></div></div><div class="carnival-agenda-art"><img src="${logo}" alt="Carnaval de Gamarra 2027"></div></div></section>
+  <section class="carnival-coverage"><div class="container"><div class="carnival-section-heading"><span>GAMARRA TV · MÁS CERCA DE LA GENTE</span><h2>El Carnaval se vive y se cuenta aquí</h2><p>Noticias, entrevistas, transmisiones especiales, fotografías y los mejores momentos de nuestra fiesta.</p></div><div class="carnival-coverage-grid"><a href="#/noticias" class="carnival-coverage-card"><b>📰</b><strong>Noticias del Carnaval</strong><span>Ver publicaciones →</span></a><a href="#/radio" class="carnival-coverage-card"><b>🔴</b><strong>Señal en vivo</strong><span>Conéctate con Gamarra TV →</span></a><a href="#/contacto" class="carnival-coverage-card"><b>📩</b><strong>Comparte tu actividad</strong><span>Comunícate con nosotros →</span></a></div></div></section>
+  <section class="carnival-final"><div class="container"><img src="${logo}" alt="Carnaval de Gamarra 2027"><h2>¡Que viva el Carnaval de Gamarra 2027!</h2><p>La fiesta de nuestra gente, contada por Gamarra TV.</p><a href="#/" class="carnival-button carnival-button-light">Volver al inicio</a></div></section>
+ </main>`;
 }
 
 function decidePage(){
@@ -486,7 +516,7 @@ async function render(){
  if(location.hash==='#/decide'){history.replaceState(null,'','/gamarra-decide-2027');}
  const hash=location.hash||'#/';
  const routes={
-  '/gamarra-decide-2027':'decide','/gamarra-tv-evangeliza':'evangeliza','/gamarra-tv-sports':'sports','/gamarra-tv-radio':'radio'
+  '/gamarra-decide-2027':'decide','/gamarra-tv-evangeliza':'evangeliza','/gamarra-tv-sports':'sports','/gamarra-tv-radio':'radio','/carnaval-gamarra-2027':'carnival'
  };
  const routeBrand=routes[path]||((hash==='#/radio')?'radio':'main');
  const isDecide=routeBrand==='decide';
@@ -503,6 +533,7 @@ async function render(){
   const pathMatch=location.pathname.match(/^\/noticia\/([^/]+)\/?$/);if(pathMatch)return article(decodeURIComponent(pathMatch[1]));
   if(hash.startsWith('#/noticia/'))return article(decodeURIComponent(hash.slice(10)));
   if(hash.startsWith('#/eventos/')){const parts=hash.slice(10).split('/').map(decodeURIComponent);if(parts.length>1)return eventGroupDetail(parts[0],parts[1]);return eventDetail(parts[0])}
+  if(hash==='#/carnaval-2027'||routeBrand==='carnival'){setMeta();document.title='Carnaval de Gamarra 2027 | Gamarra TV';const md=document.getElementById('metaDescription');if(md)md.content='Toda la información del Carnaval de Gamarra 2027: programación, cultura, noticias, eventos y transmisiones especiales con Gamarra TV.';app.innerHTML=carnival2027Page();return}
   if(hash==='#/eventos')return eventsPage();if(hash==='#/login')return login();if(hash==='#/admin')return admin();if(hash==='#/contacto')return contact();if(hash==='#/clima')return weatherPage();
   if(routeBrand==='radio'||hash==='#/radio'){setMeta();updateBrandIdentity('radio');await loadNews();await loadPrograms();app.innerHTML=radioPage();bindRadio();return}
   if(routeBrand==='decide'){setMeta();await loadNews();app.innerHTML=decidePage();return}

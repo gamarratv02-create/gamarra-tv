@@ -478,3 +478,54 @@ body.temporary-choice-mode #app{width:100%;min-height:100vh;margin:0;padding:0}
 @keyframes gtv-loader-spin{to{transform:rotate(360deg)}}
 @keyframes gtv-loader-counter-spin{to{transform:rotate(-360deg)}}
 @media(prefers-reduced-motion:reduce){.gtv-loader-spinner,.gtv-loader-spinner img{animation:none}.gtv-page-loader{transition:none}}
+
+
+/* === Carnaval de Gamarra 2027 === */
+.carnival-nav{background:linear-gradient(110deg,#fff2cf,#ffe4ec)!important;color:#8b1838!important}
+.carnival-page{background:#fffaf5;color:#17243a;overflow:hidden}
+.carnival-hero{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(circle at 15% 20%,#f7bd31 0,transparent 25%),radial-gradient(circle at 88% 15%,#e83c68 0,transparent 28%),linear-gradient(125deg,#061b45 0%,#102f69 48%,#6c174d 100%);color:#fff;text-align:center;padding:64px 18px 76px}
+.carnival-hero:before,.carnival-hero:after{content:"";position:absolute;z-index:-1;width:330px;height:330px;border:2px dashed rgba(255,255,255,.18);border-radius:50%}
+.carnival-hero:before{left:-160px;top:40px}.carnival-hero:after{right:-150px;bottom:-150px}
+.carnival-hero-pattern{position:absolute;inset:0;z-index:-1;opacity:.12;background-image:radial-gradient(#fff 1.5px,transparent 1.5px);background-size:25px 25px}
+.carnival-hero-inner{max-width:900px;margin:auto;position:relative}
+.carnival-kicker,.carnival-eyebrow,.carnival-section-heading>span{font-size:11px;letter-spacing:2px;font-weight:900;color:#f9c94a}
+.carnival-main-logo{width:min(680px,90%);max-height:360px;object-fit:contain;margin:16px auto 22px;background:#fff;border-radius:24px;padding:12px 20px;box-shadow:0 18px 50px #0005}
+.carnival-hero h1{font-size:clamp(28px,4.5vw,48px);line-height:1.08;margin:12px 0}
+.carnival-hero p{max-width:720px;margin:14px auto 0;color:#e8eefb;font-size:16px;line-height:1.7}
+.carnival-hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:25px}
+.carnival-button{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;border-radius:999px;font-weight:900;font-size:12px;letter-spacing:.3px}
+.carnival-button-light{background:#f7c843;color:#162344}.carnival-button-outline{border:1px solid #ffffff88;color:#fff;background:#ffffff12}
+.carnival-confetti{position:absolute;bottom:18px;left:0;right:0;color:#ffcf4b;font-size:22px;letter-spacing:12px;opacity:.75}
+.carnival-intro{padding:64px 0;background:#fff}
+.carnival-intro-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:55px;align-items:center}
+.carnival-intro h2,.carnival-agenda h2{font-size:clamp(28px,3.5vw,42px);line-height:1.12;margin:10px 0;color:#10264b}
+.carnival-intro p,.carnival-agenda p{font-size:15px;line-height:1.8;color:#667387;margin:0}
+.carnival-eyebrow{color:#c52e54}
+.carnival-highlights{padding:65px 0;background:#fff5e8}
+.carnival-section-heading{text-align:center;max-width:740px;margin:0 auto 30px}
+.carnival-section-heading>span{color:#c52e54}
+.carnival-section-heading h2{font-size:clamp(27px,3.5vw,39px);margin:9px 0;color:#10264b}
+.carnival-section-heading p{font-size:14px;color:#718096;line-height:1.65;margin:0}
+.carnival-topic-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.carnival-topic-card{background:#fff;border:1px solid #f0dfd1;border-radius:17px;padding:23px 20px;box-shadow:0 12px 30px #6b3d1510}
+.carnival-topic-card>span{font-size:31px}.carnival-topic-card h3{font-size:17px;color:#172c50;margin:13px 0 8px}.carnival-topic-card p{font-size:13px;line-height:1.65;color:#718096;margin:0}
+.carnival-agenda{padding:70px 0;background:#fff}
+.carnival-agenda-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:45px;align-items:center}
+.carnival-agenda-status{display:flex;gap:13px;align-items:center;margin-top:25px;padding:17px;border-radius:13px;background:#fff5e8;border:1px solid #f4dfc6}
+.carnival-agenda-status>span{font-size:27px}.carnival-agenda-status strong,.carnival-agenda-status small{display:block}.carnival-agenda-status strong{font-size:14px;color:#9c294a}.carnival-agenda-status small{font-size:12px;color:#778396;margin-top:4px;line-height:1.5}
+.carnival-agenda-art{background:linear-gradient(135deg,#fff0d4,#fbe1eb);border-radius:24px;padding:20px;transform:rotate(1deg)}
+.carnival-agenda-art img{width:100%;border-radius:14px}
+.carnival-coverage{padding:65px 0;background:#f6f8fc}
+.carnival-coverage-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.carnival-coverage-card{display:flex;flex-direction:column;gap:10px;padding:25px;background:#fff;border:1px solid #e4eaf2;border-radius:16px;box-shadow:0 10px 25px #10264b0b}
+.carnival-coverage-card b{font-size:28px}.carnival-coverage-card strong{color:#14294b;font-size:17px}.carnival-coverage-card span{font-size:12px;color:#c52e54;font-weight:900}
+.carnival-final{text-align:center;padding:48px 16px 55px;background:linear-gradient(120deg,#071b43,#641b51);color:#fff}
+.carnival-final img{width:min(360px,80%);max-height:180px;object-fit:contain;background:#fff;border-radius:16px;padding:8px;margin:0 auto 20px}
+.carnival-final h2{font-size:clamp(25px,4vw,38px);margin:10px 0}.carnival-final p{color:#e3e9f4;margin:0 0 22px;font-size:14px}
+/* Señal de video integrada en la página de radio */
+.radio-video-section{margin:22px 0 28px;padding:20px;background:#0b121d;border:1px solid #1b2a3d;border-radius:18px}
+.radio-video-frame{width:100%;aspect-ratio:16/9;min-height:240px;overflow:hidden;border-radius:13px;background:#000;border:1px solid #27374d}
+.radio-video-frame iframe{display:block;width:100%;height:100%;min-height:240px;border:0}
+.radio-video-note{font-size:12px;color:#8291a6;margin:10px 2px 0}
+@media(max-width:900px){.carnival-topic-grid{grid-template-columns:repeat(2,1fr)}.carnival-intro-grid,.carnival-agenda-grid{grid-template-columns:1fr;gap:24px}.carnival-agenda-art{max-width:600px;margin:auto}}
+@media(max-width:600px){.carnival-hero{padding:42px 14px 60px}.carnival-main-logo{padding:8px;border-radius:15px}.carnival-hero p{font-size:14px}.carnival-intro,.carnival-highlights,.carnival-agenda,.carnival-coverage{padding:45px 0}.carnival-topic-grid,.carnival-coverage-grid{grid-template-columns:1fr}.carnival-topic-card{padding:20px}.carnival-confetti{font-size:17px;letter-spacing:4px}.radio-video-section{padding:12px}.radio-video-frame{min-height:190px}.radio-video-frame iframe{min-height:190px}}
